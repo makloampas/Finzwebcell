@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment FinzzCell</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{background:linear-gradient(to bottom,#0a0a0a,#1b0000);color:white;overflow-x:hidden;}
+
+    #welcome{
+      position:fixed;inset:0;background:#050505;
+      display:flex;justify-content:center;align-items:center;z-index:999;
+    }
+
+    #welcome p{
+      font-size:13px;letter-spacing:2px;color:#ffb3b3;
+      animation:fade 2.5s forwards;
+    }
+
+    @keyframes fade{
+      0%{opacity:0;transform:translateY(10px);}
+      30%{opacity:1;}
+      100%{opacity:0;transform:translateY(-10px);}
+    }
+
+    #videoIntro{
+      position:fixed;inset:0;background:black;
+      display:none;justify-content:center;align-items:center;
+      padding:15px;z-index:998;
+    }
+
+    #videoIntro video{
+      width:100%;max-width:850px;aspect-ratio:16/9;
+      border-radius:15px;object-fit:cover;
+      border:1px solid #700000;
+      box-shadow:0 0 25px rgba(255,0,0,.3);
+    }
+
+    .skipIntro{
+      position:absolute;
+      top:18px;
+      right:18px;
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      background:rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:15px;
+      cursor:pointer;
+      z-index:9999;
+      backdrop-filter:blur(4px);
+      transition:.2s;
+    }
+
+    .skipIntro:hover{
+      transform:scale(.95);
+      background:rgba(120,0,0,.8);
+    }
+
+    #home{display:none;padding:25px 15px 40px;max-width:430px;margin:auto;}
+
+    .card{
+      background:rgba(10,10,10,.9);
+      border:1px solid rgba(255,0,0,.2);
+      border-radius:20px;padding:18px;
+      box-shadow:0 0 20px rgba(255,0,0,.15);
+    }
+
+    .profile{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+    .profileImg{
+      width:68px;height:68px;border-radius:50%;object-fit:cover;
+      border:2px solid #8b0000;
+      box-shadow:0 0 18px rgba(255,0,0,.25);
+    }
+
+    .profileText h2{font-size:18px;color:#ff4d4d;margin-bottom:3px;}
+    .profileText p{font-size:11px;color:#999;letter-spacing:1px;}
+
+    .title{text-align:center;color:#ff3d3d;font-size:20px;margin-bottom:5px;}
+    .sub{text-align:center;font-size:12px;color:#bbb;margin-bottom:22px;}
+
+    .box{
+      background:#080808;border:1px solid #262626;
+      border-radius:15px;padding:14px;margin-bottom:14px;
+    }
+
+    .head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+    .logo{
+      width:38px;height:38px;border-radius:10px;
+      object-fit:cover;background:white;padding:2px;
+    }
+
+    .head h3{font-size:15px;}
+    .head span{font-size:11px;color:#999;}
+    .number{font-size:14px;margin-bottom:10px;}
+
+    button{
+      width:100%;border:none;padding:11px;border-radius:12px;
+      cursor:pointer;color:white;font-size:13px;
+      background:linear-gradient(135deg,#ff1f1f,#6e0000);
+    }
+
+    button:hover{opacity:.9;}
+
+    textarea{
+      width:100%;height:90px;resize:none;outline:none;
+      border-radius:12px;padding:10px;background:#050505;
+      color:white;margin-bottom:10px;border:1px solid #222;font-size:13px;
+    }
+
+    .note{text-align:center;color:#777;font-size:11px;margin-top:15px;}
+
+    #qrisModal{
+      position:fixed;inset:0;background:rgba(0,0,0,.9);
+      display:none;justify-content:center;align-items:center;
+      z-index:1000;padding:20px;
+    }
+
+    .modalContent{
+      width:100%;max-width:400px;background:#080808;
+      border-radius:18px;padding:15px;border:1px solid #700000;
+    }
+
+    .modalContent img{width:100%;border-radius:15px;margin-bottom:10px;}
+
+    .modalButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+    .downloadBtn{
+      text-decoration:none;text-align:center;padding:11px;
+      border-radius:12px;background:linear-gradient(135deg,#ff1f1f,#6e0000);
+      color:white;font-size:13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="welcome">
+    <p>welcome to web payment finzzcell</p>
+  </div>
+
+  <div id="videoIntro">
+    <div class="skipIntro" onclick="skipIntro()">❌</div>
+
+    <video id="introVideo" autoplay playsinline preload="auto">
+      <source src="https://files.catbox.moe/fne3oe.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div id="home">
+    <div class="card">
+
+      <div class="profile">
+        <img src="https://files.catbox.moe/a2kmbl.jpg" class="profileImg">
+        <div class="profileText">
+          <h2>FinzzCell</h2>
+          <p>official payment website</p>
+        </div>
+      </div>
+
+      <h1 class="title">Payment FinzzCell</h1>
+      <p class="sub">silahkan pilih metode pembayaran</p>
+
+      <div class="box">
+        <div class="head">
+          <img class="logo" id="danaLogo">
+          <div>
+            <h3>DANA</h3>
+            <span>transfer ke nomor berikut</span>
+          </div>
+        </div>
+
+        <div class="number" id="danaNumber">082160836986</div>
+        <button onclick="copyDana()">Copy Nomor</button>
+      </div>
+
+      <div class="box">
+        <div class="head">
+          <img class="logo" id="qrisLogo">
+          <div>
+            <h3>QRIS</h3>
+            <span>scan qris pembayaran</span>
+          </div>
+        </div>
+
+        <button onclick="openQris()">Lihat QRIS</button>
+      </div>
+
+      <div class="box">
+        <div class="head">
+          <div>
+            <h3>Customer Service</h3>
+            <span>laporan langsung ke telegram owner</span>
+          </div>
+        </div>
+
+        <textarea id="csMessage" placeholder="contoh : hallo Finzz ganteng"></textarea>
+        <button onclick="sendTelegram()">Kirim Pesan</button>
+      </div>
+
+      <p class="note">pastikan pembayaran sudah benar sebelum transfer</p>
+
+    </div>
+  </div>
+
+  <div id="qrisModal">
+    <div class="modalContent">
+      <img src="https://files.catbox.moe/ffz69d.jpg" id="qrisImage">
+
+      <div class="modalButtons">
+        <a class="downloadBtn" href="https://files.catbox.moe/ffz69d.jpg" download>Download</a>
+        <button onclick="closeQris()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "8678452795:AAERyJ2jIFToBoHs-qM1SOUnNKtSeL9ew-A";
+    const CHAT_ID = "1142328693";
+
+    const danaLogo = "https://files.catbox.moe/ad7mtf.jpg";
+    const qrisLogo = "https://files.catbox.moe/x2za6j.jpg";
+
+    const qrisImage = "https://files.catbox.moe/ffz69d.jpg";
+
+    document.getElementById("danaLogo").src = danaLogo;
+    document.getElementById("qrisLogo").src = qrisLogo;
+    document.getElementById("qrisImage").src = qrisImage;
+
+    const welcome = document.getElementById("welcome");
+    const videoIntro = document.getElementById("videoIntro");
+    const introVideo = document.getElementById("introVideo");
+    const home = document.getElementById("home");
+
+    function masukHome(){
+      introVideo.pause();
+      videoIntro.style.display = "none";
+      welcome.style.display = "none";
+      home.style.display = "block";
+    }
+
+    function skipIntro(){
+      masukHome();
+    }
+
+    function mulaiIntroVideo(){
+      welcome.style.display = "none";
+      videoIntro.style.display = "flex";
+
+      introVideo.muted = false;
+      introVideo.volume = 1;
+      introVideo.currentTime = 0;
+      introVideo.load();
+
+      introVideo.addEventListener("canplay", () => {
+        introVideo.play().catch(() => {
+          introVideo.muted = true;
+          introVideo.play().catch(() => {
+            setTimeout(masukHome, 1200);
+          });
+        });
+      }, { once:true });
+    }
+
+    setTimeout(mulaiIntroVideo, 2500);
+
+    introVideo.addEventListener("ended", masukHome);
+    introVideo.addEventListener("error", masukHome);
+
+    function copyDana(){
+      const nomor = document.getElementById("danaNumber").innerText;
+      navigator.clipboard.writeText(nomor);
+      alert("Nomor berhasil dicopy ✅");
+    }
+
+    function openQris(){
+      document.getElementById("qrisModal").style.display = "flex";
+    }
+
+    function closeQris(){
+      document.getElementById("qrisModal").style.display = "none";
+    }
+
+    async function sendTelegram(){
+      const pesan = document.getElementById("csMessage").value.trim();
+
+      if(!pesan){
+        alert("Isi pesan dulu.");
+        return;
+      }
+
+      if(!BOT_TOKEN || !CHAT_ID || BOT_TOKEN === "ISI_TOKEN_BARU_DI_SINI"){
+        alert("Bot token / chat id belum diisi.");
+        return;
+      }
+
+      const text =
+`📢 Customer Service FinzzCell
+
+📝 Pesan :
+${pesan}`;
+
+      try{
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({
+            chat_id:CHAT_ID,
+            text:text
+          })
+        });
+
+        alert("Pesan berhasil dikirim ✅");
+        document.getElementById("csMessage").value = "";
+      }catch(err){
+        alert("Gagal mengirim pesan.");
+      }
+    }
+  </script>
+
+</body>
+</html>
